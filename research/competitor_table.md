@@ -7,7 +7,7 @@ A comparison of paid memberships and student offers among the three main quick-c
 | Membership | Zepto Club, about ₹99 a month, invite-only | Swiggy One, ₹99 to ₹299 for 3 months (promotional) | None found |
 | Student offer | None found | Student Rewards Program, verified with a college ID | None found |
 | Free delivery | ₹99 and above for members (other reports show a higher limit) | Above ₹199 on Instamart | Above ₹199 in most areas |
-| Handling and extra fees | Waived for members, otherwise about ₹13 an order | Waived on Instamart for members | ₹13 handling on every order, plus ₹35 delivery under ₹199 |
+| Handling and extra fees | Waived for members, otherwise about ₹13 an order | Waived on Instamart for members | ₹9 handling on every order, plus ₹35 delivery under ₹199 |
 | Cashback and discounts | 5% cashback as coins, plus member deals | Extra discounts on restaurants, Dineout and Genie | Regular cart offers, bank and UPI offers only |
 | Rain and surge fees waived | No | Yes on Swiggy One, no on One Lite | No (₹20 to ₹45 rain and late-night fees) |
 
