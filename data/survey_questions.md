@@ -18,6 +18,17 @@ A short survey (about 4 minutes) for college students in Delhi-NCR on how they u
 
 Q7, Q8 and Q21 also feed the profit model (orders per month, cart value, extra orders).
 
+## Form structure in Google Forms
+
+| Section | Questions | Skip rule |
+|---|---|---|
+| 1. Student check | Q1 | "No" submits the form |
+| 2. About you | Q2, Q3, Q4, Q4b | "No" on Q4b submits the form |
+| 3. How you order and memberships | Q5 to Q15 | none |
+| 4. A student membership | Q16 to Q22 | none |
+
+Google Forms can only skip on single-choice questions, so both screeners (Q1 and Q4b) are single-choice.
+
 ## Questions
 
 ### Section A: About you
@@ -26,7 +37,7 @@ Q7, Q8 and Q21 also feed the profit model (orders per month, cart value, extra o
 - Yes
 - No
 
-*If "No", end the form. This keeps the sample to students.*
+*If "No", submit the form. This keeps the sample to students.*
 
 **Q2. Which city do you study in?** (single choice)
 - Delhi
@@ -48,6 +59,12 @@ Q7, Q8 and Q21 also feed the profit model (orders per month, cart value, extra o
 - Shared flat
 - With family
 
+**Q4b. Have you ordered from Blinkit, Zepto, Swiggy Instamart or a similar app in the last 3 months?** (single choice)
+- Yes
+- No
+
+*If "No", submit the form. Everyone who continues has used at least one app.*
+
 ### Section B: How you order
 
 **Q5. Which quick-commerce apps have you used in the last 3 months?** (tick all that apply)
@@ -56,11 +73,8 @@ Q7, Q8 and Q21 also feed the profit model (orders per month, cart value, extra o
 - Swiggy Instamart
 - Amazon Now / Flipkart Minutes
 - Other
-- None
 
-*If "None", skip to Q13.*
-
-**Q6. Which one do you use most?** (single choice, same options as Q5 without "None")
+**Q6. Which one do you use most?** (single choice, same options as Q5)
 
 **Q7. How many orders did you place on quick-commerce apps in the last 30 days?** (single choice)
 - 1 to 2
@@ -102,7 +116,7 @@ Q7, Q8 and Q21 also feed the profit model (orders per month, cart value, extra o
 
 ### Section C: Memberships
 
-**Q13. Which of these have you paid for? (tick all that apply)**
+**Q13. Which of these have you paid for?** (tick all that apply)
 - Swiggy One or Swiggy One Lite
 - Swiggy Student offer
 - Zepto Pass or Zepto Club
@@ -129,7 +143,7 @@ Q7, Q8 and Q21 also feed the profit model (orders per month, cart value, extra o
 
 *Intro line before this section:* Imagine a quick-commerce app offered a monthly membership for students, verified with a college ID.
 
-**Q16. Which benefits would matter most to you? Choose your top 2.**
+**Q16. Which benefits would matter most to you? Choose your top 2.** (tick at most 2)
 - Free delivery on every order
 - Lower minimum order for free delivery
 - No handling or small-cart fee
@@ -137,7 +151,7 @@ Q7, Q8 and Q21 also feed the profit model (orders per month, cart value, extra o
 - Percentage discount on items
 - Cashback
 
-**Q17. Would you buy the membership at each monthly price?** (grid: Yes / Maybe / No for each row)
+**Q17. Would you buy the membership at each monthly price?** (grid: Yes / Maybe / No for each row, every row required)
 - ₹19 per month
 - ₹29 per month
 - ₹49 per month
@@ -175,7 +189,8 @@ Q7, Q8 and Q21 also feed the profit model (orders per month, cart value, extra o
 
 ## Design notes
 
-- No names, phone numbers or emails are collected.
+- No names, phone numbers or emails are collected. Email collection and the one-response limit are switched off, so students do not need to log in.
+- Every question is required except Q22.
 - Question wording is neutral, so the answer is not suggested.
 - Q17 asks about price three ways (yes, maybe, no) to see where interest drops. People usually overstate what they would pay, so I treat "Yes" as an upper limit and may count "Maybe" at a lower weight in the model.
 - Q10 and Q11 are about the last 30 days, which are easier to remember than a general habit.
@@ -183,14 +198,15 @@ Q7, Q8 and Q21 also feed the profit model (orders per month, cart value, extra o
 
 ## Before sending the survey
 
-1. Ask 3 friends to complete it and say where they got stuck or confused.
+1. Ask 3 friends to complete it, time them, and note any question they read twice or any option that was missing.
 2. Fix unclear wording, then send it.
-3. Target 45 or more responses, with a mix of hostel, PG, shared flat and home-living students.
+3. Delete the test responses from the sheet, or keep a note that they are test data.
+4. Target 45 or more responses, with a mix of hostel, PG, shared flat and home-living students.
 
 ## Cleaning notes (for `survey_responses_clean.csv`)
 
-- Remove responses where Q1 is "No".
-- Remove duplicates (same answers submitted twice in a row).
+- Google Forms records a response even when someone is sent to "Submit form" after a "No". Remove rows where Q1 is "No" or Q4b is "No".
+- Remove test responses and duplicates (same answers submitted twice in a row).
 - Use short column names, such as `year`, `living`, `main_app`, `orders_30d`, `cart_band`, `skipped_for_fees`, `adds_to_reach_free`, `shares_account`, `paid_membership`, `top_benefit_1`, `top_benefit_2`, `yes_19`, `yes_29`, `yes_49`, `yes_79`, `yes_99`, `max_price`, `id_check`, `change`, `orders_with_plan`.
 - Keep a note of how many responses were removed and why.
 
