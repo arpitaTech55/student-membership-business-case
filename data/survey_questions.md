@@ -187,29 +187,6 @@ Google Forms can only skip on single-choice questions, so both screeners (Q1 and
 
 **Q22. Anything else you would want from a student plan?** (short answer, optional)
 
-## Design notes
-
-- No names, phone numbers or emails are collected. Email collection and the one-response limit are switched off, so students do not need to log in.
-- Every question is required except Q22.
-- Question wording is neutral, so the answer is not suggested.
-- Q17 asks about price three ways (yes, maybe, no) to see where interest drops. People usually overstate what they would pay, so I treat "Yes" as an upper limit and may count "Maybe" at a lower weight in the model.
-- Q10 and Q11 are about the last 30 days, which are easier to remember than a general habit.
-- The price points come from the interviews: ₹19 to ₹49 felt acceptable to most students, and ₹99 matches Zepto Club's entry price.
-
-## Before sending the survey
-
-1. Ask 3 friends to complete it, time them, and note any question they read twice or any option that was missing.
-2. Fix unclear wording, then send it.
-3. Delete the test responses from the sheet, or keep a note that they are test data.
-4. Target 45 or more responses, with a mix of hostel, PG, shared flat and home-living students.
-
-## Cleaning notes (for `survey_responses_clean.csv`)
-
-- Google Forms records a response even when someone is sent to "Submit form" after a "No". Remove rows where Q1 is "No" or Q4b is "No".
-- Remove test responses and duplicates (same answers submitted twice in a row).
-- Use short column names, such as `year`, `living`, `main_app`, `orders_30d`, `cart_band`, `skipped_for_fees`, `adds_to_reach_free`, `shares_account`, `paid_membership`, `top_benefit_1`, `top_benefit_2`, `yes_19`, `yes_29`, `yes_49`, `yes_79`, `yes_99`, `max_price`, `id_check`, `change`, `orders_with_plan`.
-- Keep a note of how many responses were removed and why.
-
 ## Limitations
 
 - Sent through my own circle, so respondents are not representative of all students in Delhi-NCR.
